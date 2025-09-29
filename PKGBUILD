@@ -19,10 +19,12 @@ optdepends=('xorg-xwayland: Xwayland support')
 provides=("libwlroots-${pkgver%.*}.so")
 source=("${pkgname}::git+${url}.git#tag=${pkgver}?signed"
         'Revert-layer-shell-error-on-0-dimension-without-anch.patch'
-		'0001-backend-output-send-commit-events-after-applying-all.patch')
+        '0001-backend-output-send-commit-events-after-applying-all.patch'
+        '5159.diff')
 sha256sums=('678039c968edf45266b2742b3612de41d59defedab19282e930603d24f94850c'
             '75fef991c636b1f285c1020bd653dd7239c9c276aea56b4937db5d412a3a13dd'
-            '592b61f80faaa3a8a1ed59cdce51fc1ca7b589f49d3cd39ce54111e2285eab42')
+            '592b61f80faaa3a8a1ed59cdce51fc1ca7b589f49d3cd39ce54111e2285eab42'
+            'a9cf2a16d6f16f72d4bde0a9d4c3fc7ba847bee9c45c0bf220b0328d2340c36a')
 validpgpkeys=('34FF9526CFEF0E97A340E2E40FDE7BE0E88F5E48'  # Simon Ser
               '9DDA3B9FA5D58DD5392C78E652CB6609B22DA89A'  # Drew DeVault
               '4100929B33EEB0FD1DB852797BC79407090047CA') # Sway signing key)
@@ -36,6 +38,8 @@ prepare() {
 	patch -Np1 -i "${srcdir}/Revert-layer-shell-error-on-0-dimension-without-anch.patch"
 	# https://gitlab.freedesktop.org/wlroots/wlroots/-/merge_requests/5134
 	patch -Np1 -i "${srcdir}/0001-backend-output-send-commit-events-after-applying-all.patch"
+
+	patch -Np1 -i "${srcdir}/5159.diff"
 }
 
 build() {
